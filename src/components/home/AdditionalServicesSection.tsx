@@ -1,0 +1,79 @@
+"use client";
+
+import { motion, type Variants } from "motion/react";
+import { Drop, PaintBrush, Toolbox, Waves } from "@phosphor-icons/react";
+
+const ADDITIONAL_SERVICES = [
+  {
+    icon: Toolbox,
+    title: "Монтаж підшивки",
+    text: "Захисний металевий елемент по нижньому краю цоколя.",
+  },
+  {
+    icon: Drop,
+    title: "Водостічна труба",
+    text: "Організований відвід дощової води з даху та фасаду.",
+  },
+  {
+    icon: Waves,
+    title: "Дренаж",
+    text: "Захист фундаменту від ґрунтових і талих вод.",
+  },
+  {
+    icon: PaintBrush,
+    title: "Оздоблення декору",
+    text: "Фарбування та фінішна обробка архітектурних елементів.",
+  },
+];
+
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+};
+
+export default function AdditionalServicesSection() {
+  return (
+    <section id="additional-services" className="relative z-10 scroll-mt-24 py-8 text-paper sm:py-12 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
+        <h2 className="text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight text-orange sm:text-4xl lg:text-5xl">
+          Додаткові послуги
+        </h2>
+        <p className="mt-3 max-w-2xl text-base leading-[1.6] text-paper-muted">
+          Робіть усе в комплексі — це дешевше, ніж наймати окремих майстрів
+          після утеплення.
+        </p>
+
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={container}
+          className="mt-10 grid grid-cols-2 gap-4 max-[374px]:grid-cols-1 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
+          suppressHydrationWarning
+        >
+          {ADDITIONAL_SERVICES.map(({ icon: Icon, title, text }) => (
+            <motion.div
+              key={title}
+              variants={item}
+              className="transform-gpu border border-paper/15 bg-ink-elevated p-4 shadow-soft transition-[transform,border-color] duration-300 ease-out hover:scale-[1.02] hover:border-orange/30 sm:p-6"
+              suppressHydrationWarning
+            >
+              <div className="flex h-8 w-8 items-center justify-center border border-orange/50 text-orange sm:h-11 sm:w-11" suppressHydrationWarning>
+                <Icon size={20} weight="bold" />
+              </div>
+              <h3 className="mt-4 text-sm font-extrabold uppercase tracking-tight sm:text-base">{title}</h3>
+              <p className="mt-2 text-[11px] leading-[1.6] text-paper-muted sm:text-sm">{text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <p className="mt-6 text-xs text-paper-muted">Ціни уточнюються при консультації</p>
+      </div>
+    </section>
+  );
+}

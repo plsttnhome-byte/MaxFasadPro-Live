@@ -1,0 +1,101 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { List, Phone, X } from "@phosphor-icons/react";
+import { NAV_LINKS, SITE } from "@/lib/constants";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-paper/10 bg-ink/95" suppressHydrationWarning>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-[76px] md:px-8" suppressHydrationWarning>
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          onClick={(e) => {
+            e.preventDefault();
+            setOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          <Image
+            src="/brand/mfp-icon-light.png"
+            alt="MaxFasadPro"
+            width={651}
+            height={383}
+            className="h-7 w-auto object-contain sm:h-10"
+            priority
+          />
+          <span className="flex items-center text-base font-bold leading-none tracking-wide text-paper sm:text-lg">
+            Max<span className="text-orange">Fasad</span>Pro
+          </span>
+        </Link>
+
+        <nav className="hidden lg:flex lg:items-center lg:gap-6 xl:gap-8">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-semibold uppercase tracking-wide text-paper-muted transition-colors duration-300 ease-out hover:text-orange ${
+                link.href === "/shop" ? "hidden xl:inline-block" : ""
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2" suppressHydrationWarning>
+          <a
+            href={SITE.phoneHref}
+            className="hidden transform-gpu items-center gap-2 rounded-sm bg-orange px-4 py-2 text-sm font-bold text-ink transition-transform duration-300 ease-out hover:scale-105 sm:flex"
+          >
+            <Phone size={16} weight="bold" />
+            {SITE.phoneDisplay}
+          </a>
+          <a
+            href={SITE.phoneHref}
+            aria-label="Зателефонувати"
+            className="flex h-10 w-10 transform-gpu items-center justify-center rounded-sm bg-orange text-ink transition-transform duration-300 ease-out hover:scale-105 sm:hidden"
+          >
+            <Phone size={18} weight="bold" />
+          </a>
+          <button
+            type="button"
+            aria-label={open ? "Закрити меню" : "Відкрити меню"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center border border-paper/20 text-paper transition-colors duration-300 ease-out hover:border-orange hover:text-orange lg:hidden"
+          >
+            {open ? <X size={20} /> : <List size={20} />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={`grid overflow-hidden border-paper/10 transition-[grid-template-rows] duration-300 ease-out-strong lg:hidden ${
+          open ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr]"
+        }`}
+        suppressHydrationWarning
+      >
+        <div className="min-h-0" suppressHydrationWarning>
+          <nav className="flex flex-col gap-1 px-4 py-3">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="px-4 py-4 text-base font-semibold uppercase text-paper-muted transition-colors duration-300 ease-out hover:text-orange"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}
