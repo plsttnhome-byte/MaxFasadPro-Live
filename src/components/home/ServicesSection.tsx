@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { ArrowRight, CaretDown, Key, PaintRoller, Ruler, Thermometer } from "@phosphor-icons/react";
+import { motion, type Variants } from "motion/react";
+import { ArrowRight, Key, PaintRoller, Ruler, Thermometer } from "@phosphor-icons/react";
 
 const SERVICES = [
   {
@@ -37,21 +37,9 @@ const item: Variants = {
 };
 
 export default function ServicesSection() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section id="services" className="relative z-10 scroll-mt-[65px] pb-8 pt-14 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
+    <section id="services" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
-        <div className="mb-3 flex justify-center sm:hidden" aria-hidden suppressHydrationWarning>
-          <motion.span
-            animate={reduceMotion ? {} : { y: [0, 5, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="text-paper-muted/60"
-          >
-            <CaretDown size={20} weight="bold" />
-          </motion.span>
-        </div>
-
         <div className="flex flex-wrap items-center justify-between gap-4" suppressHydrationWarning>
           <motion.h2
             initial={{ opacity: 0, x: -32 }}
