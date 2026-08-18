@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, CaretDown } from "@phosphor-icons/react";
+import { animate, motion, useInView } from "motion/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import Calculator from "./Calculator";
 
 const STATS = [
@@ -69,28 +69,6 @@ function AnimatedStat({
           {label}
         </div>
       </div>
-    </div>
-  );
-}
-
-function ScrollIndicator() {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <div
-      className="pointer-events-none absolute inset-x-0 bottom-6 hidden flex-col items-center gap-2 sm:flex"
-      suppressHydrationWarning
-    >
-      <span className="text-[11px] font-semibold uppercase tracking-wide text-paper-muted">
-        Гортайте вниз
-      </span>
-      <motion.span
-        animate={reduceMotion ? {} : { y: [0, 6, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="text-paper-muted"
-      >
-        <CaretDown size={18} weight="bold" />
-      </motion.span>
     </div>
   );
 }
@@ -232,8 +210,6 @@ export default function SplitHeroCalculator() {
           <Calculator />
         </motion.div>
       </div>
-
-      <ScrollIndicator />
     </section>
   );
 }
