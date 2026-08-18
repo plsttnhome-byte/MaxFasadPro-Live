@@ -143,10 +143,10 @@ export default function SplitHeroCalculator() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.1 }}
-            className="mb-8 max-w-sm text-[13px] leading-[1.6] text-paper-muted sm:hidden"
+            className="mb-8 max-w-sm text-sm leading-[1.6] text-paper-muted sm:hidden"
           >
-            Утепліть дім надійним фасадом та економте{" "}
-            <span className="font-bold text-orange">до 30%</span> на
+            Професійне утеплення надійними матеріалами з економією{" "}
+            <span className="font-bold text-orange">до 30%</span> на{" "}
             опаленні. Власна бригада, фіксована ціна в договорі та гарантія 3
             роки.
           </motion.p>

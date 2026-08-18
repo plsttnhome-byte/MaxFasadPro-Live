@@ -40,7 +40,7 @@ export default function ConsultationCTA() {
               <h2 className="mb-6 text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
                 Готові утеплити ваш фасад?
               </h2>
-              <p className="mb-8 max-w-lg text-[13px] leading-[1.5] sm:text-base sm:leading-[1.6]">
+              <p className="mb-8 max-w-lg text-sm leading-[1.5] sm:text-base sm:leading-[1.6]">
                 Дзвоніть, пишіть у Viber або залиште заявку — ми відповідаємо
                 протягом дня.
               </p>

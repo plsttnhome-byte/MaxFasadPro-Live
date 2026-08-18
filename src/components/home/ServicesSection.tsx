@@ -79,7 +79,7 @@ export default function ServicesSection() {
                 <Icon size={22} weight="bold" />
               </div>
               <h3 className="mt-5 text-base font-extrabold uppercase tracking-tight sm:text-lg">{title}</h3>
-              <p className="mt-2 text-[13px] leading-[1.6] text-paper-muted sm:text-sm">{text}</p>
+              <p className="mt-2 text-sm leading-[1.6] text-paper-muted">{text}</p>
             </motion.div>
           ))}
         </motion.div>

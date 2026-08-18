@@ -73,8 +73,8 @@ export default function ProcessSection() {
             >
               <span className="font-mono text-3xl font-extrabold text-paper-muted">{step.n}</span>
               <div className="mt-3 w-10 border-t-2 border-orange" suppressHydrationWarning />
-              <h3 className="mt-4 text-sm font-extrabold uppercase tracking-tight sm:text-lg">{step.title}</h3>
-              <p className="mt-2 text-xs leading-[1.6] text-paper-muted sm:text-sm">{step.text}</p>
+              <h3 className="mt-4 text-base font-extrabold uppercase tracking-tight sm:text-lg">{step.title}</h3>
+              <p className="mt-2 text-sm leading-[1.6] text-paper-muted">{step.text}</p>
             </motion.div>
           ))}
         </motion.div>
