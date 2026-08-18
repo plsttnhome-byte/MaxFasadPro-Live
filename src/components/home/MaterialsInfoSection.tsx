@@ -90,7 +90,7 @@ export default function MaterialsInfoSection() {
   const orderedMaterials = DISPLAY_ORDER.map((id) => MATERIALS.find((m) => m.id === id)!);
 
   return (
-    <section id="materials" className="relative z-10 scroll-mt-24 py-8 text-paper sm:py-12 lg:py-16">
+    <section id="materials" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
         <motion.h2
           initial={{ opacity: 0, x: -32 }}

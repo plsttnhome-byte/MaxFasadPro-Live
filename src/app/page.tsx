@@ -71,7 +71,7 @@ export default function Home() {
         <MaterialsInfoSection />
         <PortfolioSection />
         <AdditionalServicesSection />
-        <section id="calculator" className="relative z-10 scroll-mt-24 px-4 py-8 lg:hidden">
+        <section id="calculator" className="relative z-10 scroll-mt-[65px] px-4 py-8 sm:scroll-mt-24 lg:hidden">
           <div className="mx-auto max-w-xl" suppressHydrationWarning>
             <Calculator />
           </div>

@@ -31,7 +31,7 @@ export default function ConsultationCTA() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.3 }}
-      className="scroll-mt-24 bg-orange px-4 py-8 text-ink sm:px-6 sm:py-16 lg:px-12 lg:py-20"
+      className="scroll-mt-[65px] bg-orange px-4 py-8 text-ink sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-12 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px]" suppressHydrationWarning>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-12" suppressHydrationWarning>

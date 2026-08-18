@@ -38,7 +38,7 @@ const item: Variants = {
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="relative z-10 scroll-mt-24 py-8 text-paper sm:py-16 lg:py-20">
+    <section id="services" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
         <div className="flex flex-wrap items-center justify-between gap-4" suppressHydrationWarning>
           <motion.h2

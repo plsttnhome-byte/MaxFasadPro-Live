@@ -24,7 +24,7 @@ const item: Variants = {
 
 export default function PortfolioSection() {
   return (
-    <section id="portfolio" className="relative z-10 scroll-mt-24 py-8 text-paper sm:py-12 lg:py-16">
+    <section id="portfolio" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
         <h2 className="text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
           Наші <span className="text-orange">роботи</span>

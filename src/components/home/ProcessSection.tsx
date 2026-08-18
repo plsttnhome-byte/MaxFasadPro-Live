@@ -44,7 +44,7 @@ const item: Variants = {
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="relative z-10 scroll-mt-24 overflow-hidden py-8 text-paper sm:py-16 lg:py-20">
+    <section id="process" className="relative z-10 scroll-mt-[65px] overflow-hidden py-8 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
       <div className="relative mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
         <motion.h2
           initial={{ opacity: 0, x: -32 }}

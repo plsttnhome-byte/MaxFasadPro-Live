@@ -87,7 +87,26 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  if (!link.href.startsWith("#")) {
+                    setOpen(false);
+                    return;
+                  }
+                  // Closing the mobile menu shifts the whole page up as the
+                  // 300ms collapse animation plays. If we scroll to the
+                  // target immediately, we're aiming at a pixel position
+                  // that's about to become stale, causing an overshoot deep
+                  // into the section. Stop the global anchor handler from
+                  // racing us, close the menu, then scroll only once the
+                  // collapse has actually finished.
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setOpen(false);
+                  const id = link.href.slice(1);
+                  window.setTimeout(() => {
+                    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 320);
+                }}
                 className="px-4 py-4 text-base font-semibold uppercase text-paper-muted transition-colors duration-300 ease-out hover:text-orange"
               >
                 {link.label}

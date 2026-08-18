@@ -35,7 +35,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-paper py-8 text-ink sm:py-12 lg:py-16">
+    <section id="faq" className="scroll-mt-[65px] bg-paper py-8 text-ink sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-3xl px-4 md:px-8" suppressHydrationWarning>
         <motion.h2
           initial={{ opacity: 0, x: -32 }}
