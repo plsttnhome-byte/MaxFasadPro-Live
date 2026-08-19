@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { SITE } from "@/lib/constants";
+import Logo from "./Logo";
 
 const MARQUEE_ITEM = "MAXFASADPRO · ТЕПЛІ ДОМА · ГАРАНТОВАНО ·";
 
@@ -34,21 +34,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center gap-4 px-4 pb-6 text-center md:px-8" suppressHydrationWarning>
-        <Image
-          src="/brand/mfp-icon-light.png"
-          alt=""
-          width={68}
-          height={40}
-          className="h-10 w-auto"
-          aria-hidden
-        />
-        <Image
-          src="/brand/mfp-wordmark-light.png"
-          alt="MaxFasadPro"
-          width={940}
-          height={163}
-          className="h-6 w-auto"
-        />
+        <Logo stacked />
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-orange">
           Ваш фасад — наша професія
         </p>

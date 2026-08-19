@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useRef, useState } from "react";
+import { useInView } from "motion/react";
 import { Minus, Plus } from "@phosphor-icons/react";
+import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 const FAQ_ITEMS = [
   {
@@ -33,19 +34,22 @@ const FAQ_ITEMS = [
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const viewportMargin = useResponsiveViewportMargin(120, 60);
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: 0, margin: viewportMargin });
 
   return (
     <section id="faq" className="scroll-mt-[65px] bg-paper py-8 text-ink sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-3xl px-4 md:px-8" suppressHydrationWarning>
-        <motion.h2
-          initial={{ opacity: 0, x: -32 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl"
+        <h2
+          ref={headingRef}
+          className={`text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight transition-[opacity,translate] duration-300 ease-out sm:text-4xl sm:duration-700 lg:text-5xl ${
+            headingInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8 sm:-translate-x-16"
+          }`}
         >
           Питання & <span className="text-orange">відповіді</span>
-        </motion.h2>
+        </h2>
 
         <div className="mt-10 flex flex-col gap-3" suppressHydrationWarning>
           {FAQ_ITEMS.map((faqItem, i) => {

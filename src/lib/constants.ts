@@ -25,8 +25,7 @@ export const NAV_LINKS = [
   { label: "ЯК ПРАЦЮЄМО", href: "#process" },
   { label: "МАТЕРІАЛИ", href: "#materials" },
   { label: "НАШІ РОБОТИ", href: "#portfolio" },
-  // Temporary: delete this line (or comment it out) to hide the Shop link
-  // once /shop has real products and is ready to launch properly.
-  { label: "МАГАЗИН", href: "/shop" },
+  // Shop temporarily disabled until store functionality is built — see src/app/shop/ (kept, not deleted).
+  // { label: "МАГАЗИН", href: "/shop" },
   { label: "КОНТАКТИ", href: "#contact" },
 ] as const;

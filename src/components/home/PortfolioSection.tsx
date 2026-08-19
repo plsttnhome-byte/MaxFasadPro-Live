@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, type Variants } from "motion/react";
+import { useInView } from "motion/react";
+import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 const PROJECTS = [
   { src: "/portfolio/work-01.jpg", title: "Багатоквартирний будинок, Житомир" },
@@ -12,17 +14,12 @@ const PROJECTS = [
   { src: "/portfolio/work-06.jpg", title: "Приватний будинок, сучасний проект" },
 ];
 
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-};
-
 export default function PortfolioSection() {
+  const viewportMargin = useResponsiveViewportMargin(120, 0);
+
+  const gridRef = useRef<HTMLDivElement>(null);
+  const gridInView = useInView(gridRef, { once: true, amount: 0, margin: viewportMargin });
+
   return (
     <section id="portfolio" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
@@ -30,19 +27,18 @@ export default function PortfolioSection() {
           Наші <span className="text-orange">роботи</span>
         </h2>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={container}
+        <div
+          ref={gridRef}
           className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
           suppressHydrationWarning
         >
-          {PROJECTS.map((project) => (
-            <motion.div
+          {PROJECTS.map((project, i) => (
+            <div
               key={project.src}
-              variants={item}
-              className="group relative h-[200px] overflow-hidden rounded-lg border border-paper/10 bg-[#161616] transition-colors duration-300 ease-out hover:border-orange/50 sm:aspect-[4/3] sm:h-auto sm:rounded-2xl"
+              style={{ transitionDelay: gridInView ? `${i * 80}ms` : "0ms" }}
+              className={`group relative h-[200px] overflow-hidden rounded-lg border border-paper/10 bg-[#161616] transition-[opacity,translate,border-color] duration-[400ms] ease-out hover:border-orange/50 sm:aspect-[4/3] sm:h-auto sm:rounded-2xl sm:duration-700 ${
+                gridInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 sm:translate-y-16"
+              }`}
               suppressHydrationWarning
             >
               <Image
@@ -59,9 +55,9 @@ export default function PortfolioSection() {
                   {project.title}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

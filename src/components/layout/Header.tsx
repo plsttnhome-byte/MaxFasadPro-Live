@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { List, Phone, X } from "@phosphor-icons/react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
+import Logo from "./Logo";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -21,17 +21,7 @@ export default function Header() {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <Image
-            src="/brand/mfp-icon-light.png"
-            alt="MaxFasadPro"
-            width={651}
-            height={383}
-            className="h-7 w-auto object-contain sm:h-10"
-            priority
-          />
-          <span className="flex items-center text-base font-bold leading-none tracking-wide text-paper sm:text-lg">
-            Max<span className="text-orange">Fasad</span>Pro
-          </span>
+          <Logo priority />
         </Link>
 
         <nav className="hidden lg:flex lg:items-center lg:gap-6 xl:gap-8">
@@ -39,9 +29,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-semibold uppercase tracking-wide text-paper-muted transition-colors duration-300 ease-out hover:text-orange ${
-                link.href === "/shop" ? "hidden xl:inline-block" : ""
-              }`}
+              className="text-sm font-semibold uppercase tracking-wide text-paper-muted transition-colors duration-300 ease-out hover:text-orange"
             >
               {link.label}
             </Link>

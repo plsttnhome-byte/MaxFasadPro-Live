@@ -1,10 +1,12 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react";
-import { motion, type Variants } from "motion/react";
+import { useInView } from "motion/react";
 import { MATERIALS, SELECT_MATERIAL_EVENT, type MaterialId } from "@/lib/pricing";
 import { MATERIAL_IMAGES } from "@/lib/assets";
+import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 interface Fact {
   title: string;
@@ -76,51 +78,46 @@ const MOBILE_POINTS: Record<MaterialId, string[]> = {
 
 const DISPLAY_ORDER: MaterialId[] = ["styrofoam", "graphite", "mineralWool"];
 
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
-};
-
 export default function MaterialsInfoSection() {
   const orderedMaterials = DISPLAY_ORDER.map((id) => MATERIALS.find((m) => m.id === id)!);
+  const viewportMargin = useResponsiveViewportMargin(120, 60);
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: 0, margin: viewportMargin });
+
+  const gridRef = useRef<HTMLDivElement>(null);
+  const gridInView = useInView(gridRef, { once: true, amount: 0, margin: viewportMargin });
 
   return (
     <section id="materials" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
-        <motion.h2
-          initial={{ opacity: 0, x: -32 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl"
+        <h2
+          ref={headingRef}
+          className={`text-[28px] font-extrabold uppercase leading-[1.05] tracking-tight transition-[opacity,translate] duration-300 ease-out sm:text-4xl sm:duration-700 lg:text-5xl ${
+            headingInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8 sm:-translate-x-16"
+          }`}
         >
           Три матеріали. <span className="text-orange">Один результат.</span>
-        </motion.h2>
+        </h2>
         <p className="mt-2 max-w-2xl text-sm leading-[1.5] text-paper-muted">
           Утеплення фасаду приватного будинку ціна залежить від матеріалу і
           товщини. Порівняйте варіанти нижче.
         </p>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={container}
+        <div
+          ref={gridRef}
           className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           suppressHydrationWarning
         >
-          {orderedMaterials.map((material) => {
+          {orderedMaterials.map((material, i) => {
             const meta = CARD_META[material.id];
             return (
-              <motion.div
+              <div
                 key={material.id}
-                variants={item}
-                className="flex h-full flex-col border border-paper/15 bg-ink-elevated text-paper shadow-soft transition-[border-color] duration-300 ease-out hover:border-orange/30"
+                style={{ transitionDelay: gridInView ? `${i * 100}ms` : "0ms" }}
+                className={`flex h-full flex-col border border-paper/15 bg-ink-elevated text-paper shadow-soft transition-[opacity,translate,border-color] duration-[450ms] ease-out hover:border-orange/30 sm:duration-700 ${
+                  gridInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5 sm:translate-y-16"
+                }`}
                 suppressHydrationWarning
               >
                 <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border-b border-paper/10 bg-ink" suppressHydrationWarning>
@@ -184,10 +181,10 @@ export default function MaterialsInfoSection() {
                     <ArrowRight size={16} weight="bold" />
                   </a>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

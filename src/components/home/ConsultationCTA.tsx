@@ -1,7 +1,7 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { motion } from "motion/react";
+import { useRef, type FormEvent } from "react";
+import { useInView } from "motion/react";
 import {
   ChatCircleDots,
   InstagramLogo,
@@ -11,9 +11,14 @@ import {
 } from "@phosphor-icons/react";
 import { SITE } from "@/lib/constants";
 import { useLeadForm } from "@/hooks/useLeadForm";
+import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 export default function ConsultationCTA() {
   const { submitted, phoneTouched, submitting, error, submit, clearPhoneTouched } = useLeadForm();
+  const viewportMargin = useResponsiveViewportMargin(120, 60);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0, margin: viewportMargin });
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -25,13 +30,12 @@ export default function ConsultationCTA() {
   }
 
   return (
-    <motion.section
+    <section
       id="contact"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.3 }}
-      className="scroll-mt-[65px] bg-orange px-4 py-8 text-ink sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-12 lg:py-20"
+      ref={sectionRef}
+      className={`scroll-mt-[65px] bg-orange px-4 py-8 text-ink transition-[opacity,translate] duration-300 ease-out sm:scroll-mt-24 sm:px-6 sm:py-16 sm:duration-700 lg:px-12 lg:py-20 ${
+        sectionInView ? "opacity-100 translate-y-0" : "opacity-0 sm:translate-y-16"
+      }`}
     >
       <div className="mx-auto max-w-[1440px]" suppressHydrationWarning>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-12" suppressHydrationWarning>
@@ -157,6 +161,6 @@ export default function ConsultationCTA() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef } from "react";
 import { animate, motion, useInView } from "motion/react";
 import { ArrowRight } from "@phosphor-icons/react";
 import Calculator from "./Calculator";
+import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 const STATS = [
   { target: 8, mobileSuffix: "", desktopSuffix: " років", mobileLabel: "років досвіду", label: "досвіду" },
@@ -45,8 +46,9 @@ function AnimatedStat({
 }) {
   const mobileRef = useRef<HTMLSpanElement>(null);
   const desktopRef = useRef<HTMLSpanElement>(null);
-  const mobileInView = useInView(mobileRef, { once: true, margin: "0px 0px -80px 0px" });
-  const desktopInView = useInView(desktopRef, { once: true, margin: "0px 0px -80px 0px" });
+  const viewportMargin = useResponsiveViewportMargin(120, 160);
+  const mobileInView = useInView(mobileRef, { once: true, margin: viewportMargin });
+  const desktopInView = useInView(desktopRef, { once: true, margin: viewportMargin });
 
   useCountUp(mobileRef, mobileInView, target, mobileSuffix);
   useCountUp(desktopRef, desktopInView, target, desktopSuffix);
