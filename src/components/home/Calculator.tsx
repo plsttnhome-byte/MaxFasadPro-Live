@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import {
   AREA_DEFAULT,
+  AREA_INPUT_MAX,
   AREA_MAX,
   AREA_MIN,
   MATERIALS,
@@ -52,33 +53,45 @@ export default function Calculator() {
     return () => window.removeEventListener(SELECT_MATERIAL_EVENT, handleSelectMaterial);
   }, []);
 
+  const [areaText, setAreaText] = useState(String(AREA_DEFAULT));
+
   function handleAreaInput(value: number) {
     if (Number.isNaN(value)) return;
-    setArea(Math.min(AREA_MAX, Math.max(AREA_MIN, value)));
+    const clamped = Math.min(AREA_MAX, Math.max(AREA_MIN, value));
+    setArea(clamped);
+    setAreaText(String(clamped));
   }
 
-  // The native range input maps mouse position to value in one absolute jump,
-  // which at this track width (~460px) covers a 1000-unit range — over 2 units
-  // per pixel, so some integers have no reachable pixel position. Dragging by
-  // relative mouse movement instead of absolute position makes every integer
-  // reachable regardless of track width.
-  const dragOrigin = useRef<{ x: number; area: number } | null>(null);
-  const AREA_DRAG_PX_PER_UNIT = 4;
-
-  function handleAreaPointerDown(e: React.PointerEvent<HTMLInputElement>) {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragOrigin.current = { x: e.clientX, area: Number(e.currentTarget.value) };
+  // The number field keeps its own free-text state so it can sit empty
+  // while the user is mid-edit (e.g. clearing "120" to type "45") without
+  // the controlled input snapping back to a clamped value on every
+  // keystroke. The live `area` used for the price only updates when the
+  // text is currently a valid number; an empty/partial field just keeps
+  // calculating off the last valid area instead of resetting to 0 or
+  // erroring. The lower bound is only enforced once editing finishes
+  // (blur), but the upper bound is enforced on every keystroke below —
+  // any edit (typed, pasted, or IME) that would exceed AREA_INPUT_MAX is
+  // rejected outright, so the controlled value never shows a number above
+  // it, not even transiently.
+  function handleAreaTextChange(raw: string) {
+    const trimmed = raw.trim();
+    if (trimmed !== "") {
+      const parsed = Number(trimmed);
+      if (!Number.isNaN(parsed) && parsed > AREA_INPUT_MAX) return;
+    }
+    setAreaText(raw);
+    if (trimmed === "") return;
+    const parsed = Number(trimmed);
+    if (!Number.isNaN(parsed)) setArea(parsed);
   }
 
-  function handleAreaPointerMove(e: React.PointerEvent<HTMLInputElement>) {
-    if (!dragOrigin.current) return;
-    const deltaX = e.clientX - dragOrigin.current.x;
-    const deltaUnits = Math.round(deltaX / AREA_DRAG_PX_PER_UNIT);
-    handleAreaInput(dragOrigin.current.area + deltaUnits);
-  }
-
-  function handleAreaPointerUp() {
-    dragOrigin.current = null;
+  function handleAreaTextBlur() {
+    const parsed = Number(areaText);
+    const clamped = areaText.trim() === "" || Number.isNaN(parsed)
+      ? AREA_MIN
+      : Math.min(AREA_INPUT_MAX, Math.max(AREA_MIN, parsed));
+    setArea(clamped);
+    setAreaText(String(clamped));
   }
 
   return (
@@ -134,12 +147,14 @@ export default function Calculator() {
             <input
               type="number"
               min={AREA_MIN}
-              max={AREA_MAX}
-              value={area}
-              onChange={(e) => handleAreaInput(Number(e.target.value))}
+              max={AREA_INPUT_MAX}
+              value={areaText}
+              onChange={(e) => handleAreaTextChange(e.target.value)}
+              onBlur={handleAreaTextBlur}
               onWheel={(e) => e.currentTarget.blur()}
-              className="w-16 border border-paper/20 bg-ink px-2 py-1 text-right text-base font-semibold text-paper tabular-nums transition-shadow duration-300 ease-out focus:border-orange focus:shadow-[0_0_0_3px_rgba(255,122,51,0.25)] focus:outline-none sm:text-sm"
-              aria-label="Площа фасаду в квадратних метрах"
+              className="w-16 appearance-none border border-paper/20 bg-ink px-2 py-1 text-right text-base font-semibold text-paper tabular-nums transition-shadow duration-300 ease-out [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none focus:border-orange focus:shadow-[0_0_0_3px_rgba(255,122,51,0.25)] focus:outline-none sm:text-sm"
+              aria-label="Площа фасаду в квадратних метрах. Клікніть, щоб ввести точне значення"
+              title="Клікніть, щоб ввести точне значення вручну"
             />
             <span className="text-sm text-paper-muted">м²</span>
           </div>
@@ -151,10 +166,6 @@ export default function Calculator() {
           step={1}
           value={area}
           onChange={(e) => handleAreaInput(Number(e.target.value))}
-          onPointerDown={handleAreaPointerDown}
-          onPointerMove={handleAreaPointerMove}
-          onPointerUp={handleAreaPointerUp}
-          onPointerCancel={handleAreaPointerUp}
           onWheel={(e) => e.currentTarget.blur()}
           className="mt-3 h-2 w-full cursor-pointer accent-orange"
           aria-label="Площа фасаду, повзунок"
@@ -163,6 +174,9 @@ export default function Calculator() {
           <span>{AREA_MIN} м²</span>
           <span>{AREA_MAX} м²</span>
         </div>
+        <p className="mt-1.5 text-[11px] text-paper-muted/70">
+          Можна клікнути на число та ввести точну площу вручну
+        </p>
       </div>
 
       <div className="mt-6 border-t border-paper/15 pt-5" suppressHydrationWarning>

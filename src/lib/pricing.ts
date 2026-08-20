@@ -25,8 +25,12 @@ export const PRICE_TABLE: Record<MaterialId, Record<Thickness, number>> = {
   mineralWool: { 50: 2100, 100: 2400, 150: 2800, 200: 3200 },
 };
 
-export const AREA_MIN = 0;
-export const AREA_MAX = 1000;
+export const AREA_MIN = 1;
+export const AREA_MAX = 600;
+// Manual number-input entry is allowed to go higher than the slider's own
+// range — the slider caps at AREA_MAX, but typing a value directly can go
+// up to AREA_INPUT_MAX before it gets clamped on blur.
+export const AREA_INPUT_MAX = 1000;
 export const AREA_DEFAULT = 120;
 
 export function pricePerM2(material: MaterialId, thickness: Thickness): number {
