@@ -40,18 +40,12 @@ const localBusinessJsonLd = {
   image: `${SITE.url}/logo.jpg`,
   telephone: SITE.phoneHref.replace("tel:", ""),
   priceRange: "₴₴",
-  foundingDate: String(SITE.foundedYear),
   address: {
     "@type": "PostalAddress",
     streetAddress: "вул. Якова Зайка, 7",
     addressLocality: "Житомир",
     postalCode: "10001",
     addressCountry: "UA",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: SITE.mapCoordinates.lat,
-    longitude: SITE.mapCoordinates.lng,
   },
   areaServed: "Житомирська область",
   sameAs: [SITE.instagramHref],

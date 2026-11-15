@@ -6,12 +6,12 @@ import { useInView } from "motion/react";
 import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 const PROJECTS = [
-  { src: "/portfolio/work-01.jpg", title: "Багатоквартирний будинок, Житомир" },
-  { src: "/portfolio/work-02.jpg", title: "Приватний будинок, Житомирська обл." },
-  { src: "/portfolio/work-03.jpg", title: "Приватний будинок, Житомир" },
-  { src: "/portfolio/work-04.jpg", title: "Багатоквартирний будинок, Житомир" },
-  { src: "/portfolio/work-05.jpg", title: "Багатоквартирний будинок, Житомирська обл." },
-  { src: "/portfolio/work-06.jpg", title: "Приватний будинок, сучасний проект" },
+  { src: "/portfolio/work-01.webp", title: "Багатоквартирний будинок, Житомир" },
+  { src: "/portfolio/work-02.webp", title: "Приватний будинок, Житомирська обл." },
+  { src: "/portfolio/work-03.webp", title: "Приватний будинок, Житомир" },
+  { src: "/portfolio/work-04.webp", title: "Багатоквартирний будинок, Житомир" },
+  { src: "/portfolio/work-05.webp", title: "Багатоквартирний будинок, Житомирська обл." },
+  { src: "/portfolio/work-06.webp", title: "Приватний будинок, сучасний проект" },
 ];
 
 export default function PortfolioSection() {

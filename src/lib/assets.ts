@@ -2,7 +2,7 @@
 export const MATERIAL_IMAGES: Record<"styrofoam" | "graphite" | "mineralWool", string> = {
   styrofoam: "/materials/styrofoam.jpg",
   graphite: "/materials/graphite.jpg",
-  mineralWool: "/materials/mineral-wool.png",
+  mineralWool: "/materials/mineral-wool.webp",
 };
 
 // Legacy placeholder swatch + tint system, kept only because unused legacy components

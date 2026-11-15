@@ -17,7 +17,6 @@ export const SITE = {
   address: "вул. Якова Зайка, 7, Житомир, 10001",
   addressShort: "Житомир, вул. Якова Зайка, 7",
   serviceArea: "Житомирська область",
-  mapCoordinates: { lat: 50.2547, lng: 28.6597 },
 } as const;
 
 export const NAV_LINKS = [
