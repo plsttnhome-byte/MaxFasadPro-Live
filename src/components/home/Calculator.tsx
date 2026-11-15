@@ -180,30 +180,34 @@ export default function Calculator() {
       </div>
 
       <div className="mt-6 border-t border-paper/15 pt-5" suppressHydrationWarning>
-        <span className="text-xs font-medium uppercase tracking-[0.08em] text-paper-muted">
-          Орієнтовна вартість
+        <span className="text-xs font-bold uppercase tracking-[0.08em] text-orange">
+          Вартість під ключ: матеріали + робота
         </span>
-        <div
-          className={`mt-2 transform-gpu font-mono text-4xl font-extrabold tabular-nums text-orange drop-shadow-[0_0_18px_rgba(255,122,51,0.5)] transition-[transform,opacity] duration-300 ease-out sm:text-5xl ${
-            pulse ? "scale-[1.02] opacity-90" : "scale-100 opacity-100"
-          }`}
-          suppressHydrationWarning
-        >
-          {formatUAH(total)} ₴
+        <div className="mt-2 flex flex-wrap items-baseline gap-1.5" suppressHydrationWarning>
+          <span className="text-lg font-bold uppercase tracking-wide text-paper-muted sm:text-xl">
+            від
+          </span>
+          <span
+            className={`transform-gpu font-mono text-4xl font-extrabold tabular-nums text-orange drop-shadow-[0_0_18px_rgba(255,122,51,0.5)] transition-[transform,opacity] duration-300 ease-out sm:text-5xl ${
+              pulse ? "scale-[1.02] opacity-90" : "scale-100 opacity-100"
+            }`}
+          >
+            {formatUAH(total)} ₴
+          </span>
         </div>
         <p className="mt-1 text-sm text-paper-muted">
-          Вартість за м²: {formatUAH(unitPrice)} ₴ · матеріали + робота
+          Вартість за м²: {formatUAH(unitPrice)} ₴
         </p>
         <p className="mt-2 text-xs text-paper-muted/80">
           * Орієнтовна вартість. Точний розрахунок визначається після
-          безкоштовного заміру на об'єкті.
+          заміру на об'єкті.
         </p>
 
         <Link
-          href="#materials"
+          href="#contact"
           className="mt-6 flex w-full transform-gpu items-center justify-center gap-2 rounded-sm bg-orange px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-ink transition-[transform,filter] duration-300 ease-out hover:scale-[1.02] hover:brightness-110"
         >
-          Дізнатися про матеріали
+          Замовити за цією ціною
           <ArrowRight size={16} weight="bold" />
         </Link>
       </div>

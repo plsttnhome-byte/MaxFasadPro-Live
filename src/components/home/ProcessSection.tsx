@@ -11,9 +11,9 @@ const STEPS: { n: string; title: string; text: ReactNode }[] = [
     title: "Заявка та діагностика",
     text: (
       <>
-        Виїжджаємо на об&apos;єкт, проводимо діагностику стану стін та{" "}
-        <strong className="font-extrabold text-orange">безкоштовно</strong>{" "}
-        заміряємо площу.
+        Виїжджаємо на об&apos;єкт для діагностики та замірів. Консультація і
+        замір у межах Житомира{" "}
+        <strong className="font-extrabold text-orange">безкоштовні</strong>.
       </>
     ),
   },

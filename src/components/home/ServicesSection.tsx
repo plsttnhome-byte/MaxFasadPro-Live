@@ -38,7 +38,7 @@ export default function ServicesSection() {
   const gridInView = useInView(gridRef, { once: true, amount: 0, margin: viewportMargin });
 
   return (
-    <section id="services" className="relative z-10 scroll-mt-[65px] py-8 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
+    <section id="services" className="relative z-10 scroll-mt-[65px] pb-8 pt-5 text-paper sm:scroll-mt-24 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-8" suppressHydrationWarning>
         <div className="flex flex-wrap items-center justify-between gap-4" suppressHydrationWarning>
           <h2

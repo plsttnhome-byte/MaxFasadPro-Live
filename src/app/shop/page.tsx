@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
-import ShopCatalog from "@/components/shop/ShopCatalog";
-import AmbientBackground from "@/components/visual/AmbientBackground";
+import ShopScrollRestore from "@/components/shop/ShopScrollRestore";
+import ShopHero from "@/components/shop/ShopHero";
+import ShopCatalogGrid from "@/components/shop/ShopCatalogGrid";
+import ShopGuide from "@/components/shop/ShopGuide";
+import ShopCoverage from "@/components/shop/ShopCoverage";
+import ShopFAQ from "@/components/shop/ShopFAQ";
+import ShopServiceCTA from "@/components/shop/ShopServiceCTA";
+import ShopContact from "@/components/shop/ShopContact";
 
 export const metadata: Metadata = {
-  title: "Каталог товарів",
+  title: "Каталог матеріалів MFP",
   description:
-    "Матеріали та комплектуючі для утеплення фасаду від MaxFasadPro. Розділ наповнюється — зв'яжіться з нами для актуального прайсу.",
+    "BARANEK, MFP STONE, QUARTS GRUNT — декоративні штукатурки та ґрунти від MaxFasadPro. Європейська якість, 720+ кольорів, власне виробництво з гарантією.",
   alternates: { canonical: "/shop" },
-  robots: { index: false, follow: true },
 };
 
 export default function ShopPage() {
   return (
-    <div className="relative min-h-[60vh] bg-ink">
-      <AmbientBackground />
-      <ShopCatalog />
+    <div className="bg-ink">
+      <ShopScrollRestore />
+      <ShopHero />
+      <ShopCatalogGrid />
+      <ShopGuide />
+      <ShopCoverage />
+      <ShopFAQ />
+      <ShopServiceCTA />
+      <ShopContact />
     </div>
   );
 }

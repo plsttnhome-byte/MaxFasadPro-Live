@@ -4,6 +4,7 @@ import ServicesSection from "@/components/home/ServicesSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import MaterialsInfoSection from "@/components/home/MaterialsInfoSection";
 import PortfolioSection from "@/components/home/PortfolioSection";
+import ReviewsSection from "@/components/home/ReviewsSection";
 import AdditionalServicesSection from "@/components/home/AdditionalServicesSection";
 import FAQSection from "@/components/home/FAQSection";
 import ConsultationCTA from "@/components/home/ConsultationCTA";
@@ -70,6 +71,7 @@ export default function Home() {
         <ProcessSection />
         <MaterialsInfoSection />
         <PortfolioSection />
+        <ReviewsSection />
         <AdditionalServicesSection />
         <section id="calculator" className="relative z-10 scroll-mt-[65px] px-4 py-8 sm:scroll-mt-24 lg:hidden">
           <div className="mx-auto max-w-xl" suppressHydrationWarning>

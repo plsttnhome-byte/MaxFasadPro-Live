@@ -9,10 +9,14 @@ import Modal from "./Modal";
 interface OrderModalProps {
   product: Product;
   onClose: () => void;
+  selectedCode?: string | null;
 }
 
-export default function OrderModal({ product, onClose }: OrderModalProps) {
+export default function OrderModal({ product, onClose, selectedCode }: OrderModalProps) {
   const { submitted, phoneTouched, submitting, error, submit, clearPhoneTouched } = useLeadForm();
+  const defaultMessage = selectedCode
+    ? `${product.name} — обраний варіант: ${selectedCode}`
+    : `Замовлення: ${product.name}`;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,7 +24,7 @@ export default function OrderModal({ product, onClose }: OrderModalProps) {
     const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
     const phone = (form.elements.namedItem("phone") as HTMLInputElement).value.trim();
     const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value.trim();
-    submit({ name, phone, message: message || `Замовлення: ${product.name}` });
+    submit({ name, phone, message: message || defaultMessage });
   }
 
   return (
@@ -57,6 +61,7 @@ export default function OrderModal({ product, onClose }: OrderModalProps) {
             <textarea
               name="message"
               placeholder="Повідомлення (необов'язково)"
+              defaultValue={selectedCode ? defaultMessage : undefined}
               rows={3}
               className="resize-y rounded-sm border border-paper/15 bg-ink px-4 py-3.5 text-base font-medium text-paper placeholder:text-paper-muted transition-shadow duration-300 ease-out focus:border-orange focus:shadow-[0_0_0_3px_rgba(255,122,51,0.25)] focus:outline-none sm:py-3 sm:text-sm"
             />

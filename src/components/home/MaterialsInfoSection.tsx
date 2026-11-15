@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { ArrowRight } from "@phosphor-icons/react";
+import Link from "next/link";
+import { ArrowRight, Diamond, PaintBrushBroad, Wrench } from "@phosphor-icons/react";
 import { useInView } from "motion/react";
 import { MATERIALS, SELECT_MATERIAL_EVENT, type MaterialId } from "@/lib/pricing";
 import { MATERIAL_IMAGES } from "@/lib/assets";
@@ -184,6 +185,45 @@ export default function MaterialsInfoSection() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-8 border border-orange/30 bg-orange/5 p-5 sm:mt-10 sm:p-6 lg:p-8">
+          <p className="text-lg font-extrabold uppercase tracking-tight text-paper sm:text-xl">
+            Наші матеріали <span className="text-orange">в магазині</span>
+          </p>
+          <p className="mt-2 max-w-2xl text-sm leading-[1.6] text-paper-muted">
+            Ми також використовуємо власні високоякісні матеріали для кожної роботи. Дивіться
+            ціни і замовляйте матеріали прямо в магазині для власних проєктів або отримайте
+            консультацію про їх використання.
+          </p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: PaintBrushBroad, title: "Декоративна штукатурка BARANEK", note: "720+ кольорів" },
+              { icon: Diamond, title: "Натуральний мармур MFP STONE", note: "20+ варіантів" },
+              { icon: Wrench, title: "Адгезійні ґрунти QUARTS", note: "Універсальні" },
+            ].map(({ icon: Icon, title, note }) => (
+              <div key={title} className="flex items-start gap-3">
+                <Icon size={20} weight="bold" className="mt-0.5 shrink-0 text-orange" />
+                <div>
+                  <p className="text-xs font-extrabold uppercase leading-tight tracking-tight text-paper sm:text-sm">
+                    {title}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-paper-muted">
+                    {note}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <Link
+            href="/shop"
+            className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-orange text-sm font-extrabold uppercase tracking-wide text-ink transition-transform duration-300 ease-out hover:scale-[1.02] sm:w-fit sm:px-7"
+          >
+            Переглянути магазин
+            <ArrowRight size={16} weight="bold" />
+          </Link>
         </div>
       </div>
     </section>

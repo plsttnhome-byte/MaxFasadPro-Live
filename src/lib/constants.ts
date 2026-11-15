@@ -25,7 +25,15 @@ export const NAV_LINKS = [
   { label: "ЯК ПРАЦЮЄМО", href: "#process" },
   { label: "МАТЕРІАЛИ", href: "#materials" },
   { label: "НАШІ РОБОТИ", href: "#portfolio" },
-  // Shop temporarily disabled until store functionality is built — see src/app/shop/ (kept, not deleted).
-  // { label: "МАГАЗИН", href: "/shop" },
+  { label: "МАГАЗИН", href: "/shop" },
   { label: "КОНТАКТИ", href: "#contact" },
+] as const;
+
+export const SHOP_NAV_LINKS = [
+  { label: "ПОСЛУГИ", href: "/#services" },
+  { label: "КАТАЛОГ", href: "/shop#catalog" },
+  { label: "ЯК ПІДІБРАТИ", href: "/shop#guide" },
+  { label: "ВИТРАТИ", href: "/shop#coverage" },
+  { label: "ПИТАННЯ", href: "/shop#faq" },
+  { label: "КОНТАКТИ", href: "/shop#contact" },
 ] as const;

@@ -49,9 +49,10 @@ export default function Modal({ onClose, children, labelledBy }: ModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Закрити"
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-sm border border-paper/20 bg-ink text-paper transition-colors duration-300 ease-out hover:border-orange hover:text-orange"
+            className="absolute right-2.5 top-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-sm border border-paper/20 bg-ink text-paper transition-colors duration-300 ease-out hover:border-orange hover:text-orange sm:right-3 sm:top-3 sm:h-9 sm:w-9"
           >
-            <X size={18} weight="bold" />
+            <X size={14} weight="bold" className="sm:hidden" />
+            <X size={18} weight="bold" className="hidden sm:block" />
           </button>
           {children}
         </motion.div>

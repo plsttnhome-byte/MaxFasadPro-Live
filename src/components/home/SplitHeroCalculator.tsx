@@ -2,8 +2,9 @@
 
 import { Fragment, useEffect, useRef } from "react";
 import { animate, motion, useInView } from "motion/react";
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, Star } from "@phosphor-icons/react";
 import Calculator from "./Calculator";
+import { GOOGLE_RATING, GOOGLE_REVIEWS_COUNT } from "@/lib/reviews";
 import { useResponsiveViewportMargin } from "@/hooks/useResponsiveViewportMargin";
 
 const STATS = [
@@ -128,7 +129,8 @@ export default function SplitHeroCalculator() {
             Професійне утеплення надійними матеріалами з економією{" "}
             <span className="font-bold text-orange">до 30%</span> на{" "}
             опаленні. Власна бригада, фіксована ціна в договорі та гарантія 3
-            роки.
+            роки. Працюємо з будинками до{" "}
+            <span className="font-bold text-orange">3 поверху</span>.
           </motion.p>
 
           <motion.p
@@ -148,7 +150,8 @@ export default function SplitHeroCalculator() {
             className="mb-8 hidden max-w-md text-[14px] leading-[1.6] text-paper-muted sm:block sm:text-[15px] lg:text-[16px]"
           >
             Власна бригада, фіксована ціна в договорі та офіційна гарантія 3
-            роки. Працюємо з приватними будинками, котеджами та квартирами.
+            роки. Працюємо з приватними будинками, котеджами та квартирами до{" "}
+            <span className="font-bold text-orange">3 поверху</span>.
           </motion.p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap" suppressHydrationWarning>
@@ -199,6 +202,19 @@ export default function SplitHeroCalculator() {
                 )}
               </Fragment>
             ))}
+            <div className="hidden h-8 w-px shrink-0 bg-paper/15 sm:block" aria-hidden suppressHydrationWarning />
+            <a
+              href="#reviews"
+              className="hidden flex-none flex-col items-center justify-center text-center leading-tight transition-opacity duration-300 ease-out hover:opacity-80 sm:flex"
+            >
+              <span className="flex items-center gap-1 text-xl font-bold leading-none text-orange">
+                {GOOGLE_RATING}
+                <Star size={16} weight="fill" />
+              </span>
+              <span className="mt-1 text-[11px] uppercase leading-tight tracking-wider text-paper-muted">
+                {GOOGLE_REVIEWS_COUNT} відгуки Google
+              </span>
+            </a>
           </div>
         </div>
 
