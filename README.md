@@ -35,6 +35,7 @@ The website is actively used by the business and supports its customer acquisiti
 I developed this website from scratch with the assistance of Claude Code.
 
 My responsibilities included:
+
 - Defining project requirements and website structure.
 - Planning the design and user experience.
 - Directing the development of website features.
@@ -45,9 +46,10 @@ My responsibilities included:
 
 ## Digital Marketing
 
-I also worked on the website's Google Ads integration and advertising campaigns.
+I also worked on Google Ads campaigns to attract potential customers to the website.
 
 My responsibilities included:
+
 - Keyword research and selection.
 - Campaign configuration and launch.
 - Budget and targeting settings.
@@ -67,4 +69,4 @@ The website is deployed on Vercel.
 
 ## Live Website
 
-https://maxfasadpro.com.ua/
+[https://maxfasadpro.com.ua/](https://maxfasadpro.com.ua/)
